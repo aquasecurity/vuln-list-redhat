@@ -1,0 +1,409 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026104971",
+  "Version": "640",
+  "Metadata": {
+    "Title": "RHSA-2026:104971: kpatch-patch-4_18_0-553_109_1, kpatch-patch-4_18_0-553_125_1, kpatch-patch-4_18_0-553_158_1, kpatch-patch-4_18_0-553_72_1, and kpatch-patch-4_18_0-553_85_1 security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 8"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:104971",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:104971"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-43198",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-43198"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-53002",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-53002"
+      }
+    ],
+    "Description": "This is a kernel live patch module which can be loaded by the kpatch command line utility to modify the code of a running kernel.  This patch module is targeted for kernel-4.18.0-553.109.1.el8_10.\n\nSecurity Fix(es):\n\n* kernel: tcp: fix potential race in tcp_v6_syn_recv_sock() (CVE-2026-43198)\n\n* kernel: netfilter: conntrack: remove sprintf usage (CVE-2026-53002)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-11-30"
+      },
+      "Updated": {
+        "Date": "2026-11-30"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-43198",
+          "Cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-821",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-43198",
+          "Public": "20260506"
+        },
+        {
+          "CveID": "CVE-2026-53002",
+          "Cvss3": "7.0/CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-787",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-53002",
+          "Public": "20260624"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2467228",
+          "ID": "2467228"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2492329",
+          "ID": "2492329"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:enterprise_linux:8",
+        "cpe:/a:redhat:enterprise_linux:8::appstream",
+        "cpe:/a:redhat:enterprise_linux:8::crb",
+        "cpe:/a:redhat:enterprise_linux:8::highavailability",
+        "cpe:/a:redhat:enterprise_linux:8::nfv",
+        "cpe:/a:redhat:enterprise_linux:8::realtime",
+        "cpe:/a:redhat:enterprise_linux:8::resilientstorage",
+        "cpe:/a:redhat:enterprise_linux:8::sap",
+        "cpe:/a:redhat:enterprise_linux:8::sap_hana",
+        "cpe:/a:redhat:enterprise_linux:8::supplementary",
+        "cpe:/o:redhat:enterprise_linux:8",
+        "cpe:/o:redhat:enterprise_linux:8::baseos"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20191992005"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterions": [
+              {
+                "Comment": "Red Hat Enterprise Linux 8 is installed",
+                "TestRef": "oval:com.redhat.rhba:tst:20191992003"
+              },
+              {
+                "Comment": "Red Hat CoreOS 4 is installed",
+                "TestRef": "oval:com.redhat.rhba:tst:20191992004"
+              }
+            ]
+          },
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterias": [
+                  {
+                    "Operator": "OR",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.109.1.el8_10 is currently running",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525006"
+                      },
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.109.1.el8_10 is set to boot up on next boot",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525007"
+                      }
+                    ]
+                  },
+                  {
+                    "Operator": "AND",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version equals 0:4.18.0-553.109.1.el8_10",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525001"
+                      },
+                      {
+                        "Comment": "kernel is signed with Red Hat redhatrelease2 key",
+                        "TestRef": "oval:com.redhat.rhsa:tst:20191167004"
+                      }
+                    ],
+                    "Criterias": [
+                      {
+                        "Operator": "OR",
+                        "Criterions": [
+                          {
+                            "Comment": "kpatch-patch not installed for 0:4.18.0-553.109.1.el8_10",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026100525003"
+                          }
+                        ],
+                        "Criterias": [
+                          {
+                            "Operator": "AND",
+                            "Criterions": [
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_109_1 is earlier than 0:1-18.el8_10",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026104971004"
+                              },
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_109_1 is signed with Red Hat redhatrelease2 key",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026100525005"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterias": [
+                  {
+                    "Operator": "OR",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.125.1.el8_10 is currently running",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525012"
+                      },
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.125.1.el8_10 is set to boot up on next boot",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525013"
+                      }
+                    ]
+                  },
+                  {
+                    "Operator": "AND",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version equals 0:4.18.0-553.125.1.el8_10",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525008"
+                      },
+                      {
+                        "Comment": "kernel is signed with Red Hat redhatrelease2 key",
+                        "TestRef": "oval:com.redhat.rhsa:tst:20191167004"
+                      }
+                    ],
+                    "Criterias": [
+                      {
+                        "Operator": "OR",
+                        "Criterions": [
+                          {
+                            "Comment": "kpatch-patch not installed for 0:4.18.0-553.125.1.el8_10",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026100525009"
+                          }
+                        ],
+                        "Criterias": [
+                          {
+                            "Operator": "AND",
+                            "Criterions": [
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_125_1 is earlier than 0:1-15.el8_10",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026104971010"
+                              },
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_125_1 is signed with Red Hat redhatrelease2 key",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026100525011"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterias": [
+                  {
+                    "Operator": "OR",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.158.1.el8_10 is currently running",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525018"
+                      },
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.158.1.el8_10 is set to boot up on next boot",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525019"
+                      }
+                    ]
+                  },
+                  {
+                    "Operator": "AND",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version equals 0:4.18.0-553.158.1.el8_10",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525014"
+                      },
+                      {
+                        "Comment": "kernel is signed with Red Hat redhatrelease2 key",
+                        "TestRef": "oval:com.redhat.rhsa:tst:20191167004"
+                      }
+                    ],
+                    "Criterias": [
+                      {
+                        "Operator": "OR",
+                        "Criterions": [
+                          {
+                            "Comment": "kpatch-patch not installed for 0:4.18.0-553.158.1.el8_10",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026100525015"
+                          }
+                        ],
+                        "Criterias": [
+                          {
+                            "Operator": "AND",
+                            "Criterions": [
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_158_1 is earlier than 0:1-7.el8_10",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026104971016"
+                              },
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_158_1 is signed with Red Hat redhatrelease2 key",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026100525017"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterias": [
+                  {
+                    "Operator": "OR",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.72.1.el8_10 is currently running",
+                        "TestRef": "oval:com.redhat.rhsa:tst:202515921030"
+                      },
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.72.1.el8_10 is set to boot up on next boot",
+                        "TestRef": "oval:com.redhat.rhsa:tst:202515921031"
+                      }
+                    ]
+                  },
+                  {
+                    "Operator": "AND",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version equals 0:4.18.0-553.72.1.el8_10",
+                        "TestRef": "oval:com.redhat.rhsa:tst:202515921026"
+                      },
+                      {
+                        "Comment": "kernel is signed with Red Hat redhatrelease2 key",
+                        "TestRef": "oval:com.redhat.rhsa:tst:20191167004"
+                      }
+                    ],
+                    "Criterias": [
+                      {
+                        "Operator": "OR",
+                        "Criterions": [
+                          {
+                            "Comment": "kpatch-patch not installed for 0:4.18.0-553.72.1.el8_10",
+                            "TestRef": "oval:com.redhat.rhsa:tst:202515921027"
+                          }
+                        ],
+                        "Criterias": [
+                          {
+                            "Operator": "AND",
+                            "Criterions": [
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_72_1 is earlier than 0:1-22.el8_10",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026104971022"
+                              },
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_72_1 is signed with Red Hat redhatrelease2 key",
+                                "TestRef": "oval:com.redhat.rhsa:tst:202515921029"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterias": [
+                  {
+                    "Operator": "OR",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.85.1.el8_10 is currently running",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525030"
+                      },
+                      {
+                        "Comment": "kernel version 0:4.18.0-553.85.1.el8_10 is set to boot up on next boot",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525031"
+                      }
+                    ]
+                  },
+                  {
+                    "Operator": "AND",
+                    "Criterions": [
+                      {
+                        "Comment": "kernel version equals 0:4.18.0-553.85.1.el8_10",
+                        "TestRef": "oval:com.redhat.rhsa:tst:2026100525026"
+                      },
+                      {
+                        "Comment": "kernel is signed with Red Hat redhatrelease2 key",
+                        "TestRef": "oval:com.redhat.rhsa:tst:20191167004"
+                      }
+                    ],
+                    "Criterias": [
+                      {
+                        "Operator": "OR",
+                        "Criterions": [
+                          {
+                            "Comment": "kpatch-patch not installed for 0:4.18.0-553.85.1.el8_10",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026100525027"
+                          }
+                        ],
+                        "Criterias": [
+                          {
+                            "Operator": "AND",
+                            "Criterions": [
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_85_1 is earlier than 0:1-20.el8_10",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026104971028"
+                              },
+                              {
+                                "Comment": "kpatch-patch-4_18_0-553_85_1 is signed with Red Hat redhatrelease2 key",
+                                "TestRef": "oval:com.redhat.rhsa:tst:2026100525029"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

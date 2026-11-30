@@ -1,0 +1,87 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026105007",
+  "Version": "639",
+  "Metadata": {
+    "Title": "RHSA-2026:105007: trustee-guest-components security update (Moderate)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9.6 Extended Update Support"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:105007",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:105007"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2024-12224",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2024-12224"
+      }
+    ],
+    "Description": "Running in a confidential VM, gather confidential-computing evidence, send it to Trustee and get secrets. A part of the confidential-containers project\n\nSecurity Fix(es):\n\n* idna: idna accepts Punycode labels that do not produce any non-ASCII when decoded (CVE-2024-12224)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Moderate",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-11-30"
+      },
+      "Updated": {
+        "Date": "2026-11-30"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2024-12224",
+          "Cvss3": "5.9/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:N",
+          "Cwe": "CWE-1289",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2024-12224",
+          "Public": "20250530:0116"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2369303",
+          "ID": "2369303"
+        }
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20223945012"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:20223945011"
+          },
+          {
+            "Comment": "trustee-guest-components is earlier than 0:0.10.0^124.git0061d03-3.el9_6.1",
+            "TestRef": "oval:com.redhat.rhsa:tst:2026105007001"
+          },
+          {
+            "Comment": "trustee-guest-components is signed with Red Hat redhatrelease2 key",
+            "TestRef": "oval:com.redhat.rhsa:tst:2026105007002"
+          }
+        ]
+      }
+    ]
+  }
+}
