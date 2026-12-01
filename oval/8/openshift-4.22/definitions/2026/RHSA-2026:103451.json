@@ -1,0 +1,153 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026103451",
+  "Version": "639",
+  "Metadata": {
+    "Title": "RHSA-2026:103451: OpenShift Container Platform 4.22.24 packages and security update (Moderate)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat OpenShift Container Platform 4.22"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:103451",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:103451"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-19444",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-19444"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-78659",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-78659"
+      }
+    ],
+    "Description": "Red Hat OpenShift Container Platform is Red Hat's cloud computing Kubernetes application platform solution designed for on-premise or private cloud deployments.\n\nThis advisory contains the RPM packages for Red Hat OpenShift Container Platform 4.22.24. See the following advisory for the container images for this release:\n\nhttps://access.redhat.com/errata/RHSA-2026:103453\n\nSecurity Fix(es):\n\n* k8s.io/kubectl: Kubernetes kubectl: Arbitrary file write via path traversal on Windows (CVE-2026-19444)\n* net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion (CVE-2026-78659)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.\n\nAll OpenShift Container Platform 4.22 users are advised to upgrade to these updated packages and images when they are available in the appropriate release channel. To check for available updates, use the OpenShift CLI (oc) or web console. Instructions for upgrading a cluster are available at https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html-single/updating_clusters/index#updating-cluster-cli.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Moderate",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-11-30"
+      },
+      "Updated": {
+        "Date": "2026-11-30"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-19444",
+          "Cvss3": "6.5/CVSS:3.1/AV:A/AC:L/PR:H/UI:R/S:C/C:L/I:H/A:N",
+          "Cwe": "CWE-22",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-19444",
+          "Public": "20260928:1138"
+        },
+        {
+          "CveID": "CVE-2026-78659",
+          "Cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "Cwe": "CWE-770",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-78659",
+          "Public": "20261008:2253"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2542443",
+          "ID": "2542443"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2548339",
+          "ID": "2548339"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:openshift:4.22",
+        "cpe:/a:redhat:openshift:4.22::el8"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhsa:tst:2026103451009"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterions": [
+              {
+                "Comment": "Red Hat Enterprise Linux 8 is installed",
+                "TestRef": "oval:com.redhat.rhsa:tst:2026103451007"
+              },
+              {
+                "Comment": "Red Hat CoreOS 4 is installed",
+                "TestRef": "oval:com.redhat.rhsa:tst:2026103451008"
+              }
+            ]
+          },
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "openshift-clients is earlier than 0:4.22.0-202611192045.p2.g682969f.assembly.stream.el8",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026103451001"
+                  },
+                  {
+                    "Comment": "openshift-clients is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026103451002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "openshift-clients-redistributable is earlier than 0:4.22.0-202611192045.p2.g682969f.assembly.stream.el8",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026103451003"
+                  },
+                  {
+                    "Comment": "openshift-clients-redistributable is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026103451004"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ose-crio-credential-provider is earlier than 0:4.22.0-202611180030.p2.g83d4961.assembly.stream.el8",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026103451005"
+                  },
+                  {
+                    "Comment": "ose-crio-credential-provider is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026103451006"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
