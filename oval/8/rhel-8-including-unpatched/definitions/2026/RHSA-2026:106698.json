@@ -1,0 +1,215 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026106698",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:106698: python3 security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 8"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:106698",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:106698"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-115557",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-115557"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-82049",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-82049"
+      }
+    ],
+    "Description": "Python is an interpreted, interactive, object-oriented programming language, which includes modules, classes, exceptions, very high level dynamic data types and dynamic typing. Python supports interfaces to many system calls and libraries, as well as to various windowing systems.\n\nSecurity Fix(es):\n\n* python: Python tarfile module: File modification and content disclosure via crafted archives (CVE-2026-82049)\n\n* python: Distrust compromised eMudhra intermediate certificates in Python ssl module (CVE-2026-115557)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-02"
+      },
+      "Updated": {
+        "Date": "2026-12-02"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-115557",
+          "Cvss3": "6.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+          "Cwe": "CWE-295",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-115557",
+          "Public": "20261024:1415"
+        },
+        {
+          "CveID": "CVE-2026-82049",
+          "Cvss3": "7.1/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+          "Cwe": "CWE-59",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-82049",
+          "Public": "20260914:1914"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2533296",
+          "ID": "2533296"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2560301",
+          "ID": "2560301"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:enterprise_linux:8",
+        "cpe:/a:redhat:enterprise_linux:8::appstream",
+        "cpe:/a:redhat:enterprise_linux:8::crb",
+        "cpe:/a:redhat:enterprise_linux:8::highavailability",
+        "cpe:/a:redhat:enterprise_linux:8::nfv",
+        "cpe:/a:redhat:enterprise_linux:8::realtime",
+        "cpe:/a:redhat:enterprise_linux:8::resilientstorage",
+        "cpe:/a:redhat:enterprise_linux:8::sap",
+        "cpe:/a:redhat:enterprise_linux:8::sap_hana",
+        "cpe:/a:redhat:enterprise_linux:8::supplementary",
+        "cpe:/o:redhat:enterprise_linux:8",
+        "cpe:/o:redhat:enterprise_linux:8::baseos"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.cve:tst:20052541004"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterions": [
+              {
+                "Comment": "Red Hat Enterprise Linux 8 is installed",
+                "TestRef": "oval:com.redhat.cve:tst:20052541003"
+              },
+              {
+                "Comment": "Red Hat CoreOS 4 is installed",
+                "TestRef": "oval:com.redhat.rhba:tst:20191992004"
+              }
+            ]
+          },
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "platform-python is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698001"
+                  },
+                  {
+                    "Comment": "platform-python is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "platform-python-debug is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698003"
+                  },
+                  {
+                    "Comment": "platform-python-debug is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674016"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "platform-python-devel is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698005"
+                  },
+                  {
+                    "Comment": "platform-python-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674012"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-idle is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698007"
+                  },
+                  {
+                    "Comment": "python3-idle is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674006"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-libs is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698009"
+                  },
+                  {
+                    "Comment": "python3-libs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674008"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-test is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698011"
+                  },
+                  {
+                    "Comment": "python3-test is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674014"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-tkinter is earlier than 0:3.6.8-82.el8_10",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106698013"
+                  },
+                  {
+                    "Comment": "python3-tkinter is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:20199674010"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
