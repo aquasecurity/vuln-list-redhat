@@ -1,0 +1,257 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026106968",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:106968: Red Hat JBoss Core Services Apache HTTP Server 2.4.62 SP8 security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "JBoss Core Services for RHEL 8"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:106968",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:106968"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-104269",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-104269"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-106023",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-106023"
+      }
+    ],
+    "Description": "Red Hat JBoss Core Services is a set of supplementary software for Red Hat JBoss middleware products. This software, such as Apache HTTP Server, is common to multiple JBoss middleware products and packaged under Red Hat JBoss Core Services, to allow for faster distribution of updates and for a more consistent update experience.\n\nThis release of Red Hat JBoss Core Services Apache HTTP Server 2.4.62 Service Pack 8 serves as a replacement for Red Hat JBoss Core Services Apache HTTP Server 2.4.62 Service Pack 7, and includes bug fixes and enhancements, which are documented in the Release Notes linked to in the References section.\n\nSecurity Fix(es):\n\n* jbcs-httpd24-mod_security: ModSecurity: Security inspection bypass via multipart filename parameter discrepancy (CVE-2026-104269)\n* jbcs-httpd24-httpd: httpd: Denial of Service via NULL pointer dereference in mod_md (CVE-2026-106023)\n\nA Red Hat Security Bulletin which addresses further details about this flaw is available in the References section.\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-03"
+      },
+      "Updated": {
+        "Date": "2026-12-03"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-104269",
+          "Cvss3": "8.6/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N",
+          "Cwe": "CWE-444",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-104269",
+          "Public": "20261105:1551"
+        },
+        {
+          "CveID": "CVE-2026-106023",
+          "Cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "Cwe": "CWE-476",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-106023",
+          "Public": "20261111:1455"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2567712",
+          "ID": "2567712"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2571739",
+          "ID": "2571739"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:jboss_core_services:1",
+        "cpe:/a:redhat:jboss_core_services:1::el8"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhsa:tst:20212472091"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterions": [
+              {
+                "Comment": "Red Hat Enterprise Linux 8 is installed",
+                "TestRef": "oval:com.redhat.rhsa:tst:20212472089"
+              },
+              {
+                "Comment": "Red Hat CoreOS 4 is installed",
+                "TestRef": "oval:com.redhat.rhsa:tst:20212472090"
+              }
+            ]
+          },
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-httpd is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968001"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-httpd is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472060"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-httpd-devel is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968003"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-httpd-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472062"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-httpd-manual is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968005"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-httpd-manual is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472064"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-httpd-selinux is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968007"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-httpd-selinux is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472066"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-httpd-tools is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968009"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-httpd-tools is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472068"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-mod_ldap is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968011"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-mod_ldap is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472070"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-mod_proxy_html is earlier than 1:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968013"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-mod_proxy_html is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472072"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-mod_session is earlier than 0:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968015"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-mod_session is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472074"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-mod_ssl is earlier than 1:2.4.62-20.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968017"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-mod_ssl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472076"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-mod_md is earlier than 1:2.4.28-24.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968019"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-mod_md is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472080"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "jbcs-httpd24-mod_security is earlier than 0:2.9.6-23.el8jbcs",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106968021"
+                  },
+                  {
+                    "Comment": "jbcs-httpd24-mod_security is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20212472084"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
