@@ -1,23 +1,39 @@
 {
-  "Class": "vulnerability",
-  "ID": "oval:com.redhat.cve:def:202682049",
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026109345",
   "Version": "637",
   "Metadata": {
-    "Title": "python: Python tarfile module: File modification and content disclosure via crafted archives (important)",
+    "Title": "RHSA-2026:109345: python3.9 security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9"
+        ]
+      }
+    ],
     "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:109345",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:109345"
+      },
       {
         "Source": "CVE",
         "RefID": "CVE-2026-82049",
         "RefURL": "https://access.redhat.com/security/cve/CVE-2026-82049"
       }
     ],
-    "Description": "DOCUMENTATION: A flaw was found in Python's `tarfile` module. This module's data and tar extraction filters are vulnerable to specially crafted archives containing a hard link to a symbolic link. An attacker could exploit this by providing a malicious archive. This could lead to unauthorized modification of file permissions or modification times for files outside the intended extraction directory, or the disclosure of sensitive file contents within the extracted tree. \n            STATEMENT: This issue is rated as an Important severity vulnerability because it allows significant integrity and confidentiality compromises, such as altering host file metadata or exposing sensitive files outside the destination tree. Although Python's extraction filters were introduced to enforce directory confinement, crafted archives linking hard links to symbolic links bypass these security boundaries. Exploitation requires an application or user to unpack untrusted archive files, meaning environments that do not process external tar archives or that operate within isolated containers are not actively exposed.",
+    "Description": "Python is an interpreted, interactive, object-oriented programming language, which includes modules, classes, exceptions, very high level dynamic data types and dynamic typing. Python supports interfaces to many system calls and libraries, as well as to various windowing systems.\n\nSecurity Fix(es):\n\n* python: Python tarfile module: File modification and content disclosure via crafted archives (CVE-2026-82049)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
     "Advisory": {
       "From": "secalert@redhat.com",
       "Severity": "Important",
-      "Issued": {},
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-08"
+      },
       "Updated": {
-        "Date": "2026-12-02"
+        "Date": "2026-12-08"
       },
       "Cves": [
         {
@@ -27,6 +43,12 @@
           "Impact": "important",
           "Href": "https://access.redhat.com/security/cve/CVE-2026-82049",
           "Public": "20260914:1914"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2533296",
+          "ID": "2533296"
         }
       ],
       "AffectedCpeList": [
@@ -58,25 +80,7 @@
         "cpe:/o:redhat:enterprise_linux:9::baseos"
       ],
       "Affected": {
-        "Resolution": {
-          "State": "Affected"
-        },
-        "Resolutions": [
-          {
-            "State": "Affected",
-            "Components": [
-              "python-unversioned-command",
-              "python3",
-              "python3-debug",
-              "python3-devel",
-              "python3-idle",
-              "python3-libs",
-              "python3-test",
-              "python3-tkinter",
-              "python3.9"
-            ]
-          }
-        ]
+        "Resolution": {}
       }
     }
   },
@@ -105,8 +109,8 @@
                 "Operator": "AND",
                 "Criterions": [
                   {
-                    "Comment": "python-unversioned-command is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468011"
+                    "Comment": "python-unversioned-command is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345001"
                   },
                   {
                     "Comment": "python-unversioned-command is signed with Red Hat redhatrelease2 key",
@@ -118,86 +122,8 @@
                 "Operator": "AND",
                 "Criterions": [
                   {
-                    "Comment": "python3-tkinter is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468023"
-                  },
-                  {
-                    "Comment": "python3-tkinter is signed with Red Hat redhatrelease2 key",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468024"
-                  }
-                ]
-              },
-              {
-                "Operator": "AND",
-                "Criterions": [
-                  {
-                    "Comment": "python3-devel is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468033"
-                  },
-                  {
-                    "Comment": "python3-devel is signed with Red Hat redhatrelease2 key",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468034"
-                  }
-                ]
-              },
-              {
-                "Operator": "AND",
-                "Criterions": [
-                  {
-                    "Comment": "python3-libs is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468057"
-                  },
-                  {
-                    "Comment": "python3-libs is signed with Red Hat redhatrelease2 key",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468058"
-                  }
-                ]
-              },
-              {
-                "Operator": "AND",
-                "Criterions": [
-                  {
-                    "Comment": "python3-idle is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468055"
-                  },
-                  {
-                    "Comment": "python3-idle is signed with Red Hat redhatrelease2 key",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468056"
-                  }
-                ]
-              },
-              {
-                "Operator": "AND",
-                "Criterions": [
-                  {
-                    "Comment": "python3-test is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468043"
-                  },
-                  {
-                    "Comment": "python3-test is signed with Red Hat redhatrelease2 key",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468044"
-                  }
-                ]
-              },
-              {
-                "Operator": "AND",
-                "Criterions": [
-                  {
-                    "Comment": "python3.9 is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468037"
-                  },
-                  {
-                    "Comment": "python3.9 is signed with Red Hat redhatrelease2 key",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468038"
-                  }
-                ]
-              },
-              {
-                "Operator": "AND",
-                "Criterions": [
-                  {
-                    "Comment": "python3 is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468001"
+                    "Comment": "python3 is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345003"
                   },
                   {
                     "Comment": "python3 is signed with Red Hat redhatrelease2 key",
@@ -209,12 +135,77 @@
                 "Operator": "AND",
                 "Criterions": [
                   {
-                    "Comment": "python3-debug is installed",
-                    "TestRef": "oval:com.redhat.cve:tst:202511468013"
+                    "Comment": "python3-debug is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345005"
                   },
                   {
                     "Comment": "python3-debug is signed with Red Hat redhatrelease2 key",
                     "TestRef": "oval:com.redhat.cve:tst:202511468014"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-devel is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345007"
+                  },
+                  {
+                    "Comment": "python3-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:202511468034"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-idle is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345009"
+                  },
+                  {
+                    "Comment": "python3-idle is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:202511468056"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-libs is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345011"
+                  },
+                  {
+                    "Comment": "python3-libs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:202511468058"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-test is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345013"
+                  },
+                  {
+                    "Comment": "python3-test is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:202511468044"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "python3-tkinter is earlier than 0:3.9.25-17.el9_9.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026109345015"
+                  },
+                  {
+                    "Comment": "python3-tkinter is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:202511468024"
                   }
                 ]
               }
