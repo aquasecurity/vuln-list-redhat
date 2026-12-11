@@ -1,0 +1,241 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026110680",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:110680: ghostscript security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9.6 Extended Update Support"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:110680",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:110680"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-101258",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-101258"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-103226",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-103226"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-125396",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-125396"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-39919",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-39919"
+      }
+    ],
+    "Description": "The Ghostscript suite contains utilities for rendering PostScript and PDF documents. Ghostscript translates PostScript code to common bitmap formats so that the code can be displayed or printed.\n\nSecurity Fix(es):\n\n* ghostscript: ghostscript: Heap buffer overflow via JPEG 2000 output adapter (CVE-2026-39919)\n\n* ghostscript: ghostscript: -dSAFER sandbox bypass via Type 5 shading OOB write and procedure-stream use-after-free (CVE-2026-101258)\n\n* ghostscript: ghostscript: stack-based buffer overflow in pdfwrite via crafted font data (CVE-2026-103226)\n\n* ghostscript: Ghostscript: Arbitrary code execution via SAFER sandbox bypass (CVE-2026-125396)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-08"
+      },
+      "Updated": {
+        "Date": "2026-12-08"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-101258",
+          "Cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-787",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-101258",
+          "Public": "20261006:1556"
+        },
+        {
+          "CveID": "CVE-2026-103226",
+          "Cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-787",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-103226",
+          "Public": "20260930:1415"
+        },
+        {
+          "CveID": "CVE-2026-125396",
+          "Cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-648",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-125396",
+          "Public": "20261109:2328"
+        },
+        {
+          "CveID": "CVE-2026-39919",
+          "Cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-122",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-39919",
+          "Public": "20260915:1426"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2533857",
+          "ID": "2533857"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2542396",
+          "ID": "2542396"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2543939",
+          "ID": "2543939"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2569593",
+          "ID": "2569593"
+        }
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20223945012"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:20223945011"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ghostscript is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680001"
+                  },
+                  {
+                    "Comment": "ghostscript is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ghostscript-doc is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680003"
+                  },
+                  {
+                    "Comment": "ghostscript-doc is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459004"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ghostscript-tools-dvipdf is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680005"
+                  },
+                  {
+                    "Comment": "ghostscript-tools-dvipdf is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459006"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ghostscript-tools-fonts is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680007"
+                  },
+                  {
+                    "Comment": "ghostscript-tools-fonts is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459008"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ghostscript-tools-printing is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680009"
+                  },
+                  {
+                    "Comment": "ghostscript-tools-printing is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459010"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ghostscript-x11 is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680011"
+                  },
+                  {
+                    "Comment": "ghostscript-x11 is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459012"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "libgs is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680013"
+                  },
+                  {
+                    "Comment": "libgs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459014"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "libgs-devel is earlier than 0:9.54.0-19.el9_6.4",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026110680015"
+                  },
+                  {
+                    "Comment": "libgs-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20235459016"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

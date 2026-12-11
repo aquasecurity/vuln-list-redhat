@@ -1,0 +1,186 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026111497",
+  "Version": "638",
+  "Metadata": {
+    "Title": "RHSA-2026:111497: redis:7 security, bug fix, and enhancement update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:111497",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:111497"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-130822",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-130822"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-136156",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-136156"
+      }
+    ],
+    "Description": "Redis is an advanced key-value store. It is often referred to as a data-structure server since keys can contain strings, hashes, lists, sets, and sorted sets. For performance, Redis works with an in-memory data set. You can persist it either by dumping the data set to disk every once in a while, or by appending each command to a log.\n\nSecurity Fix(es):\n\n* Valkey: Valkey: Use-after-free when client eviction frees the client whose command is still executing (CVE-2026-130822)\n\n* valkey: valkey: Arbitrary code execution via integer truncation in cluster mode (CVE-2026-136156)\n\nBug Fix(es) and Enhancement(s):\n\n* Support for configuring tls-groups/tls-curve-preferences in Redis 7 (JIRA:RHEL-300372)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-09"
+      },
+      "Updated": {
+        "Date": "2026-12-09"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-130822",
+          "Cvss3": "7.5/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-416",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-130822",
+          "Public": "20261124:1357"
+        },
+        {
+          "CveID": "CVE-2026-136156",
+          "Cvss3": "8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-787",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-136156",
+          "Public": "20261124:1406"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2583380",
+          "ID": "2583380"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2583396",
+          "ID": "2583396"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:enterprise_linux:9",
+        "cpe:/a:redhat:enterprise_linux:9::appstream",
+        "cpe:/a:redhat:enterprise_linux:9::baseos",
+        "cpe:/a:redhat:enterprise_linux:9::crb",
+        "cpe:/a:redhat:enterprise_linux:9::extensions",
+        "cpe:/a:redhat:enterprise_linux:9::highavailability",
+        "cpe:/a:redhat:enterprise_linux:9::nfv",
+        "cpe:/a:redhat:enterprise_linux:9::realtime",
+        "cpe:/a:redhat:enterprise_linux:9::resilientstorage",
+        "cpe:/a:redhat:enterprise_linux:9::sap",
+        "cpe:/a:redhat:enterprise_linux:9::sap_hana",
+        "cpe:/a:redhat:enterprise_linux:9::supplementary",
+        "cpe:/a:redhat:rhel_eus:9.10",
+        "cpe:/a:redhat:rhel_eus:9.10::appstream",
+        "cpe:/a:redhat:rhel_eus:9.10::baseos",
+        "cpe:/a:redhat:rhel_eus:9.10::crb",
+        "cpe:/a:redhat:rhel_eus:9.10::extensions",
+        "cpe:/a:redhat:rhel_eus:9.10::highavailability",
+        "cpe:/a:redhat:rhel_eus:9.10::nfv",
+        "cpe:/a:redhat:rhel_eus:9.10::realtime",
+        "cpe:/a:redhat:rhel_eus:9.10::resilientstorage",
+        "cpe:/a:redhat:rhel_eus:9.10::sap",
+        "cpe:/a:redhat:rhel_eus:9.10::sap_hana",
+        "cpe:/a:redhat:rhel_eus:9.10::supplementary",
+        "cpe:/o:redhat:enterprise_linux:9",
+        "cpe:/o:redhat:enterprise_linux:9::baseos"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20223945012"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:20223945011"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "Module redis:7 is enabled",
+                    "TestRef": "oval:com.redhat.rhea:tst:20241143007"
+                  }
+                ],
+                "Criterias": [
+                  {
+                    "Operator": "OR",
+                    "Criterias": [
+                      {
+                        "Operator": "AND",
+                        "Criterions": [
+                          {
+                            "Comment": "redis is earlier than 0:7.2.17-1.module+el9.9.0+25497+7e518b6b",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026111497001"
+                          },
+                          {
+                            "Comment": "redis is signed with Red Hat redhatrelease2 key",
+                            "TestRef": "oval:com.redhat.rhea:tst:20241143002"
+                          }
+                        ]
+                      },
+                      {
+                        "Operator": "AND",
+                        "Criterions": [
+                          {
+                            "Comment": "redis-devel is earlier than 0:7.2.17-1.module+el9.9.0+25497+7e518b6b",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026111497003"
+                          },
+                          {
+                            "Comment": "redis-devel is signed with Red Hat redhatrelease2 key",
+                            "TestRef": "oval:com.redhat.rhea:tst:20241143004"
+                          }
+                        ]
+                      },
+                      {
+                        "Operator": "AND",
+                        "Criterions": [
+                          {
+                            "Comment": "redis-doc is earlier than 0:7.2.17-1.module+el9.9.0+25497+7e518b6b",
+                            "TestRef": "oval:com.redhat.rhsa:tst:2026111497005"
+                          },
+                          {
+                            "Comment": "redis-doc is signed with Red Hat redhatrelease2 key",
+                            "TestRef": "oval:com.redhat.rhea:tst:20241143006"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

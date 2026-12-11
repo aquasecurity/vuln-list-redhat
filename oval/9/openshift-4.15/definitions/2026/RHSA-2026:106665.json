@@ -1,0 +1,150 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026106665",
+  "Version": "639",
+  "Metadata": {
+    "Title": "RHSA-2026:106665: OpenShift Container Platform 4.15.72 packages and security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat OpenShift Container Platform 4.15"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:106665",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:106665"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-33814",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-33814"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-35469",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-35469"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-39821",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-39821"
+      }
+    ],
+    "Description": "Red Hat OpenShift Container Platform is Red Hat's cloud computing Kubernetes application platform solution designed for on-premise or private cloud deployments.\n\nThis advisory contains the RPM packages for Red Hat OpenShift Container Platform 4.15.72. See the following advisory for the container images for this release:\n\nhttps://access.redhat.com/errata/RHSA-2026:106668\n\nSecurity Fix(es):\n\n* net/http/internal/http2: golang: golang.org/x/net: Go HTTP/2: Denial of Service via malformed SETTINGS_MAX_FRAME_SIZE frame (CVE-2026-33814)\n* Kubelet: CRI-O: kube-apiserver: Kubelet, CRI-O, kube-apiserver: Denial of Service via SPDY streaming code (CVE-2026-35469)\n* golang.org/x/net/idna: golang: net/http: golang.org/x/net/idna: Privilege escalation via incorrect Punycode label processing (CVE-2026-39821)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.\n\nAll OpenShift Container Platform 4.15 users are advised to upgrade to these updated packages and images when they are available in the appropriate release channel. To check for available updates, use the OpenShift CLI (oc) or web console. Instructions for upgrading a cluster are available at https://docs.redhat.com/en/documentation/openshift_container_platform/4.15/html-single/updating_clusters/index#updating-cluster-cli.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-10"
+      },
+      "Updated": {
+        "Date": "2026-12-10"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-33814",
+          "Cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "Cwe": "CWE-606",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-33814",
+          "Public": "20260507:1941"
+        },
+        {
+          "CveID": "CVE-2026-35469",
+          "Cvss3": "6.5/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "Cwe": "CWE-770",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-35469",
+          "Public": "20260413:2359"
+        },
+        {
+          "CveID": "CVE-2026-39821",
+          "Cvss3": "8.2/CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
+          "Cwe": "CWE-1289",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-39821",
+          "Public": "20260522:1501"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2457729",
+          "ID": "2457729"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2467815",
+          "ID": "2467815"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2480756",
+          "ID": "2480756"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:openshift:4.15",
+        "cpe:/a:redhat:openshift:4.15::el9"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:202411565004"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:202411565003"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "openshift-hyperkube is earlier than 0:4.15.0-202611261911.p2.g649b2be.assembly.stream.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106665001"
+                  },
+                  {
+                    "Comment": "openshift-hyperkube is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20237201024"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "ose-gcp-gcr-image-credential-provider is earlier than 0:4.15.0-202611251914.p2.gca36bdb.assembly.stream.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026106665003"
+                  },
+                  {
+                    "Comment": "ose-gcp-gcr-image-credential-provider is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20245442010"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

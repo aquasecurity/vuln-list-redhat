@@ -1,0 +1,156 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026111465",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:111465: luksmeta security update (Moderate)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9.8 Extended Update Support"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:111465",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:111465"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-107565",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-107565"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-111555",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-111555"
+      }
+    ],
+    "Description": "LUKSMeta is a simple library for storing metadata in the LUKSv1 header. The luksmeta package is a dependency of the clevis and tang packages, together providing the Network Bound Disk Encryption (NBDE) in Red Hat Enterprise Linux.\n\nSecurity Fix(es):\n\n* luksmeta: Incomplete gap-boundary and overlap checks in LUKS1 metadata allocator allow data corruption (CVE-2026-107565)\n\n* luksmeta: Missing slot-range validation permits out-of-gap device I/O (CVE-2026-111555)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Moderate",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-09"
+      },
+      "Updated": {
+        "Date": "2026-12-09"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-107565",
+          "Cvss3": "5.1/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:L",
+          "Cwe": "CWE-1284",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-107565",
+          "Public": "20261008:1050"
+        },
+        {
+          "CveID": "CVE-2026-111555",
+          "Cvss3": "6.0/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H",
+          "Cwe": "CWE-1285",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-111555",
+          "Public": "20261016:1112"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2547930",
+          "ID": "2547930"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2554026",
+          "ID": "2554026"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:rhel_eus:9.8",
+        "cpe:/a:redhat:rhel_eus:9.8::appstream",
+        "cpe:/a:redhat:rhel_eus:9.8::crb",
+        "cpe:/a:redhat:rhel_eus:9.8::highavailability",
+        "cpe:/a:redhat:rhel_eus:9.8::nfv",
+        "cpe:/a:redhat:rhel_eus:9.8::realtime",
+        "cpe:/a:redhat:rhel_eus:9.8::resilientstorage",
+        "cpe:/a:redhat:rhel_eus:9.8::sap",
+        "cpe:/a:redhat:rhel_eus:9.8::sap_hana",
+        "cpe:/a:redhat:rhel_eus:9.8::supplementary",
+        "cpe:/o:redhat:rhel_eus:9.8",
+        "cpe:/o:redhat:rhel_eus:9.8::baseos"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20223945012"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:20223945011"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "libluksmeta is earlier than 0:11-1.el9_8.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026111465001"
+                  },
+                  {
+                    "Comment": "libluksmeta is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026111465002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "libluksmeta-devel is earlier than 0:11-1.el9_8.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026111465003"
+                  },
+                  {
+                    "Comment": "libluksmeta-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026111465004"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "luksmeta is earlier than 0:11-1.el9_8.1",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026111465005"
+                  },
+                  {
+                    "Comment": "luksmeta is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026111465006"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

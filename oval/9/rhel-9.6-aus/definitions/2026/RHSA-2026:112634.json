@@ -1,0 +1,125 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026112634",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:112634: gstreamer1-plugins-bad-free security update (Moderate)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9.6 Extended Update Support"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:112634",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:112634"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-125707",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-125707"
+      }
+    ],
+    "Description": "GStreamer is a streaming media framework based on graphs of filters which operate on media data. The gstreamer1-plugins-bad-free package contains a collection of plug-ins for GStreamer.\n\nSecurity Fix(es):\n\n* gst-plugins-bad: gst-plugins-bad: off-by-one write in MXF demuxer temporal offset table (CVE-2026-125707)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Moderate",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-10"
+      },
+      "Updated": {
+        "Date": "2026-12-10"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-125707",
+          "Cvss3": "7.1/CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H",
+          "Cwe": "CWE-787",
+          "Impact": "moderate",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-125707",
+          "Public": "20260511"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2569127",
+          "ID": "2569127"
+        }
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20223945012"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:20223945011"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "gstreamer1-plugins-bad-free is earlier than 0:1.22.12-5.el9_6.8",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026112634001"
+                  },
+                  {
+                    "Comment": "gstreamer1-plugins-bad-free is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20237791002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "gstreamer1-plugins-bad-free-devel is earlier than 0:1.22.12-5.el9_6.8",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026112634003"
+                  },
+                  {
+                    "Comment": "gstreamer1-plugins-bad-free-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20237791004"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "gstreamer1-plugins-bad-free-libs is earlier than 0:1.22.12-5.el9_6.8",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026112634005"
+                  },
+                  {
+                    "Comment": "gstreamer1-plugins-bad-free-libs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:20258183006"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
