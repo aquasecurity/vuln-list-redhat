@@ -1,0 +1,263 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026116865",
+  "Version": "639",
+  "Metadata": {
+    "Title": "RHSA-2026:116865: Red Hat build of MicroShift 4.18.64 security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat OpenShift Container Platform 4.18"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:116865",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:116865"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-111943",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-111943"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-78667",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-78667"
+      }
+    ],
+    "Description": "Red Hat build of MicroShift is Red Hat's light-weight Kubernetes orchestration solution designed for edge device deployments and is built from the edge capabilities of Red Hat OpenShift Container Platform. MicroShift is an application that is deployed on top of Red Hat Enterprise Linux devices at the edge, providing an efficient way to operate single-node clusters in these low-resource environments.\n\nThis advisory contains the RPM packages for Red Hat build of MicroShift 4.18.64. Read the following advisory for the container images for this\nrelease:\n\nhttps://access.redhat.com/errata/RHSA-2026:115817\n\nSecurity Fix(es):\n\n* net/http: golang: golang: Denial of Service via crafted HTTP Range headers (CVE-2026-78667)\n* crypto/x509: golang: crypto/x509: Man-in-the-middle attacks via untrusted intermediate certificates (CVE-2026-111943)\n\nAll Red Hat build of MicroShift 4.18 users are advised to use these updated packages and images when they are available in the RPM repository.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-21"
+      },
+      "Updated": {
+        "Date": "2026-12-21"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-111943",
+          "Cvss3": "6.8/CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+          "Cwe": "CWE-295",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-111943",
+          "Public": "20261020:0200"
+        },
+        {
+          "CveID": "CVE-2026-78667",
+          "Cvss3": "7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "Cwe": "CWE-770",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-78667",
+          "Public": "20261008:2253"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2548334",
+          "ID": "2548334"
+        },
+        {
+          "Href": "https://bugzilla.redhat.com/2556068",
+          "ID": "2556068"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:openshift:4.18",
+        "cpe:/a:redhat:openshift:4.18::el9"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:202515712190"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.rhba:tst:202515712189"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865001"
+                  },
+                  {
+                    "Comment": "microshift is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-gateway-api is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865003"
+                  },
+                  {
+                    "Comment": "microshift-gateway-api is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865004"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-gateway-api-release-info is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865005"
+                  },
+                  {
+                    "Comment": "microshift-gateway-api-release-info is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865006"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-greenboot is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865007"
+                  },
+                  {
+                    "Comment": "microshift-greenboot is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865008"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-low-latency is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865009"
+                  },
+                  {
+                    "Comment": "microshift-low-latency is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865010"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-multus is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865011"
+                  },
+                  {
+                    "Comment": "microshift-multus is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865012"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-multus-release-info is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865013"
+                  },
+                  {
+                    "Comment": "microshift-multus-release-info is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865014"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-networking is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865015"
+                  },
+                  {
+                    "Comment": "microshift-networking is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865016"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-olm is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865017"
+                  },
+                  {
+                    "Comment": "microshift-olm is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865018"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-olm-release-info is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865019"
+                  },
+                  {
+                    "Comment": "microshift-olm-release-info is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865020"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-release-info is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865021"
+                  },
+                  {
+                    "Comment": "microshift-release-info is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865022"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "microshift-selinux is earlier than 0:4.18.64-202612161422.p0.g57c7978.assembly.4.18.64.el9",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865023"
+                  },
+                  {
+                    "Comment": "microshift-selinux is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026116865024"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

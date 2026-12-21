@@ -1,0 +1,105 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026120541",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:120541: gdm security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 8.4 Advanced Mission Critical Update Support"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:120541",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:120541"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-133445",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-133445"
+      }
+    ],
+    "Description": "The GNOME Display Manager (GDM) provides the graphical login screen. The screen is shown shortly after boot, after log out, and when switching the current user.\n\nSecurity Fix(es):\n\n* gdm: gdm: Local privilege escalation via crafted environment variable during session reauthentication (CVE-2026-133445)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-21"
+      },
+      "Updated": {
+        "Date": "2026-12-21"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-133445",
+          "Cvss3": "7.8/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-270",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-133445",
+          "Public": "20261125:2116"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2584516",
+          "ID": "2584516"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:rhel_aus:8.4",
+        "cpe:/a:redhat:rhel_aus:8.4::appstream",
+        "cpe:/a:redhat:rhel_aus:8.4::highavailability",
+        "cpe:/o:redhat:rhel_aus:8.4",
+        "cpe:/o:redhat:rhel_aus:8.4::baseos"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.rhba:tst:20191992005"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "gdm is earlier than 1:3.28.3-39.el8_4.1",
+            "TestRef": "oval:com.redhat.rhsa:tst:2026120541001"
+          },
+          {
+            "Comment": "gdm is signed with Red Hat redhatrelease2 key",
+            "TestRef": "oval:com.redhat.rhsa:tst:20193553116"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterions": [
+              {
+                "Comment": "Red Hat Enterprise Linux 8 is installed",
+                "TestRef": "oval:com.redhat.rhba:tst:20191992003"
+              },
+              {
+                "Comment": "Red Hat CoreOS 4 is installed",
+                "TestRef": "oval:com.redhat.rhba:tst:20191992004"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
