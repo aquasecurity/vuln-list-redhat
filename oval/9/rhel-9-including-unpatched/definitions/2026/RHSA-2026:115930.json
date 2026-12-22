@@ -1,0 +1,2909 @@
+{
+  "Class": "patch",
+  "ID": "oval:com.redhat.rhsa:def:2026115930",
+  "Version": "637",
+  "Metadata": {
+    "Title": "RHSA-2026:115930: glibc security update (Important)",
+    "AffectedList": [
+      {
+        "Family": "unix",
+        "Platforms": [
+          "Red Hat Enterprise Linux 9"
+        ]
+      }
+    ],
+    "References": [
+      {
+        "Source": "RHSA",
+        "RefID": "RHSA-2026:115930",
+        "RefURL": "https://access.redhat.com/errata/RHSA-2026:115930"
+      },
+      {
+        "Source": "CVE",
+        "RefID": "CVE-2026-146838",
+        "RefURL": "https://access.redhat.com/security/cve/CVE-2026-146838"
+      }
+    ],
+    "Description": "The glibc packages provide the standard C libraries (libc), POSIX thread libraries (libpthread), standard math libraries (libm), and the name service cache daemon (nscd) used by multiple programs on the system. Without these libraries, the Linux system cannot function correctly.\n\nSecurity Fix(es):\n\n* glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines (CVE-2026-146838)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "Advisory": {
+      "From": "secalert@redhat.com",
+      "Severity": "Important",
+      "Rights": "Copyright 2026 Red Hat, Inc.",
+      "Issued": {
+        "Date": "2026-12-15"
+      },
+      "Updated": {
+        "Date": "2026-12-15"
+      },
+      "Cves": [
+        {
+          "CveID": "CVE-2026-146838",
+          "Cvss3": "7.4/CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "Cwe": "CWE-787",
+          "Impact": "important",
+          "Href": "https://access.redhat.com/security/cve/CVE-2026-146838",
+          "Public": "20261208:2215"
+        }
+      ],
+      "Bugzilla": [
+        {
+          "Href": "https://bugzilla.redhat.com/2594346",
+          "ID": "2594346"
+        }
+      ],
+      "AffectedCpeList": [
+        "cpe:/a:redhat:enterprise_linux:9",
+        "cpe:/a:redhat:enterprise_linux:9::appstream",
+        "cpe:/a:redhat:enterprise_linux:9::baseos",
+        "cpe:/a:redhat:enterprise_linux:9::crb",
+        "cpe:/a:redhat:enterprise_linux:9::extensions",
+        "cpe:/a:redhat:enterprise_linux:9::highavailability",
+        "cpe:/a:redhat:enterprise_linux:9::nfv",
+        "cpe:/a:redhat:enterprise_linux:9::realtime",
+        "cpe:/a:redhat:enterprise_linux:9::resilientstorage",
+        "cpe:/a:redhat:enterprise_linux:9::sap",
+        "cpe:/a:redhat:enterprise_linux:9::sap_hana",
+        "cpe:/a:redhat:enterprise_linux:9::supplementary",
+        "cpe:/a:redhat:rhel_eus:9.10",
+        "cpe:/a:redhat:rhel_eus:9.10::appstream",
+        "cpe:/a:redhat:rhel_eus:9.10::baseos",
+        "cpe:/a:redhat:rhel_eus:9.10::crb",
+        "cpe:/a:redhat:rhel_eus:9.10::extensions",
+        "cpe:/a:redhat:rhel_eus:9.10::highavailability",
+        "cpe:/a:redhat:rhel_eus:9.10::nfv",
+        "cpe:/a:redhat:rhel_eus:9.10::realtime",
+        "cpe:/a:redhat:rhel_eus:9.10::resilientstorage",
+        "cpe:/a:redhat:rhel_eus:9.10::sap",
+        "cpe:/a:redhat:rhel_eus:9.10::sap_hana",
+        "cpe:/a:redhat:rhel_eus:9.10::supplementary",
+        "cpe:/o:redhat:enterprise_linux:9",
+        "cpe:/o:redhat:enterprise_linux:9::baseos"
+      ],
+      "Affected": {
+        "Resolution": {}
+      }
+    }
+  },
+  "Criteria": {
+    "Operator": "OR",
+    "Criterions": [
+      {
+        "Comment": "Red Hat Enterprise Linux must be installed",
+        "TestRef": "oval:com.redhat.cve:tst:20052541004"
+      }
+    ],
+    "Criterias": [
+      {
+        "Operator": "AND",
+        "Criterions": [
+          {
+            "Comment": "Red Hat Enterprise Linux 9 is installed",
+            "TestRef": "oval:com.redhat.cve:tst:20052541003"
+          }
+        ],
+        "Criterias": [
+          {
+            "Operator": "OR",
+            "Criterias": [
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930001"
+                  },
+                  {
+                    "Comment": "glibc is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290222"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-all-langpacks is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930003"
+                  },
+                  {
+                    "Comment": "glibc-all-langpacks is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290308"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-benchtests is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930005"
+                  },
+                  {
+                    "Comment": "glibc-benchtests is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290236"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-common is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930007"
+                  },
+                  {
+                    "Comment": "glibc-common is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290254"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-devel is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930009"
+                  },
+                  {
+                    "Comment": "glibc-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290368"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-doc is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930011"
+                  },
+                  {
+                    "Comment": "glibc-doc is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290396"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-gconv-extra is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930013"
+                  },
+                  {
+                    "Comment": "glibc-gconv-extra is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290006"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-headers is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930015"
+                  },
+                  {
+                    "Comment": "glibc-headers is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290382"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-aa is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930017"
+                  },
+                  {
+                    "Comment": "glibc-langpack-aa is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290008"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-af is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930019"
+                  },
+                  {
+                    "Comment": "glibc-langpack-af is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290428"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-agr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930021"
+                  },
+                  {
+                    "Comment": "glibc-langpack-agr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290406"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ak is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930023"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ak is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290246"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-am is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930025"
+                  },
+                  {
+                    "Comment": "glibc-langpack-am is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290186"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-an is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930027"
+                  },
+                  {
+                    "Comment": "glibc-langpack-an is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290292"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-anp is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930029"
+                  },
+                  {
+                    "Comment": "glibc-langpack-anp is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290160"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ar is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930031"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ar is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290256"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-as is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930033"
+                  },
+                  {
+                    "Comment": "glibc-langpack-as is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290410"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ast is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930035"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ast is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290334"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ayc is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930037"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ayc is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290234"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-az is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930039"
+                  },
+                  {
+                    "Comment": "glibc-langpack-az is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290276"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-be is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930041"
+                  },
+                  {
+                    "Comment": "glibc-langpack-be is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290168"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bem is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930043"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bem is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290214"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ber is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930045"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ber is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290018"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bg is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930047"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bg is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290252"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bhb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930049"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bhb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290328"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bho is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930051"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bho is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290188"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930053"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290350"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930055"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290156"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bo is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930057"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bo is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290378"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-br is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930059"
+                  },
+                  {
+                    "Comment": "glibc-langpack-br is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290096"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-brx is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930061"
+                  },
+                  {
+                    "Comment": "glibc-langpack-brx is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290208"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-bs is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930063"
+                  },
+                  {
+                    "Comment": "glibc-langpack-bs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290364"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-byn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930065"
+                  },
+                  {
+                    "Comment": "glibc-langpack-byn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290090"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ca is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930067"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ca is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290106"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ce is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930069"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ce is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290340"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-chr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930071"
+                  },
+                  {
+                    "Comment": "glibc-langpack-chr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290286"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ckb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930073"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ckb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290092"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-cmn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930075"
+                  },
+                  {
+                    "Comment": "glibc-langpack-cmn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290294"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-crh is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930077"
+                  },
+                  {
+                    "Comment": "glibc-langpack-crh is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290312"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-cs is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930079"
+                  },
+                  {
+                    "Comment": "glibc-langpack-cs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290408"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-csb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930081"
+                  },
+                  {
+                    "Comment": "glibc-langpack-csb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290046"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-cv is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930083"
+                  },
+                  {
+                    "Comment": "glibc-langpack-cv is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290204"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-cy is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930085"
+                  },
+                  {
+                    "Comment": "glibc-langpack-cy is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290374"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-da is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930087"
+                  },
+                  {
+                    "Comment": "glibc-langpack-da is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290404"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-de is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930089"
+                  },
+                  {
+                    "Comment": "glibc-langpack-de is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290128"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-doi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930091"
+                  },
+                  {
+                    "Comment": "glibc-langpack-doi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290226"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-dsb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930093"
+                  },
+                  {
+                    "Comment": "glibc-langpack-dsb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290078"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-dv is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930095"
+                  },
+                  {
+                    "Comment": "glibc-langpack-dv is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290258"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-dz is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930097"
+                  },
+                  {
+                    "Comment": "glibc-langpack-dz is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290100"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-el is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930099"
+                  },
+                  {
+                    "Comment": "glibc-langpack-el is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290416"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-en is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930101"
+                  },
+                  {
+                    "Comment": "glibc-langpack-en is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290062"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-eo is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930103"
+                  },
+                  {
+                    "Comment": "glibc-langpack-eo is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290024"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-es is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930105"
+                  },
+                  {
+                    "Comment": "glibc-langpack-es is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290372"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-et is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930107"
+                  },
+                  {
+                    "Comment": "glibc-langpack-et is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290268"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-eu is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930109"
+                  },
+                  {
+                    "Comment": "glibc-langpack-eu is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290172"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fa is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930111"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fa is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290400"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ff is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930113"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ff is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290422"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930115"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290302"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fil is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930117"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fil is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290358"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fo is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930119"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fo is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290074"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930121"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290380"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fur is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930123"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fur is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290060"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-fy is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930125"
+                  },
+                  {
+                    "Comment": "glibc-langpack-fy is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290320"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ga is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930127"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ga is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290004"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-gd is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930129"
+                  },
+                  {
+                    "Comment": "glibc-langpack-gd is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290104"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-gez is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930131"
+                  },
+                  {
+                    "Comment": "glibc-langpack-gez is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290220"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-gl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930133"
+                  },
+                  {
+                    "Comment": "glibc-langpack-gl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290264"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-gu is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930135"
+                  },
+                  {
+                    "Comment": "glibc-langpack-gu is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290232"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-gv is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930137"
+                  },
+                  {
+                    "Comment": "glibc-langpack-gv is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290002"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ha is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930139"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ha is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290244"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hak is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930141"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hak is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290182"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-he is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930143"
+                  },
+                  {
+                    "Comment": "glibc-langpack-he is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290278"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930145"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290030"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hif is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930147"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hif is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290216"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hne is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930149"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hne is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290064"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930151"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290322"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hsb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930153"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hsb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290266"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ht is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930155"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ht is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290034"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hu is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930157"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hu is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290192"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-hy is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930159"
+                  },
+                  {
+                    "Comment": "glibc-langpack-hy is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290190"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ia is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930161"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ia is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290370"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-id is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930163"
+                  },
+                  {
+                    "Comment": "glibc-langpack-id is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290402"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ig is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930165"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ig is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290218"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ik is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930167"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ik is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290348"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-is is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930169"
+                  },
+                  {
+                    "Comment": "glibc-langpack-is is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290142"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-it is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930171"
+                  },
+                  {
+                    "Comment": "glibc-langpack-it is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290250"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-iu is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930173"
+                  },
+                  {
+                    "Comment": "glibc-langpack-iu is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290262"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ja is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930175"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ja is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290138"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ka is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930177"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ka is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290270"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-kab is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930179"
+                  },
+                  {
+                    "Comment": "glibc-langpack-kab is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290240"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-kk is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930181"
+                  },
+                  {
+                    "Comment": "glibc-langpack-kk is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290316"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-kl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930183"
+                  },
+                  {
+                    "Comment": "glibc-langpack-kl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290330"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-km is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930185"
+                  },
+                  {
+                    "Comment": "glibc-langpack-km is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290070"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-kn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930187"
+                  },
+                  {
+                    "Comment": "glibc-langpack-kn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290144"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ko is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930189"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ko is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290242"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-kok is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930191"
+                  },
+                  {
+                    "Comment": "glibc-langpack-kok is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290040"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ks is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930193"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ks is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290314"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ku is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930195"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ku is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290430"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-kw is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930197"
+                  },
+                  {
+                    "Comment": "glibc-langpack-kw is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290044"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ky is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930199"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ky is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290356"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930201"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290260"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lg is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930203"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lg is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290352"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-li is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930205"
+                  },
+                  {
+                    "Comment": "glibc-langpack-li is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290058"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lij is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930207"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lij is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290376"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ln is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930209"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ln is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290426"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lo is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930211"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lo is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290016"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lt is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930213"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lt is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290184"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lv is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930215"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lv is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290196"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-lzh is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930217"
+                  },
+                  {
+                    "Comment": "glibc-langpack-lzh is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290306"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mag is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930219"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mag is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290284"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mai is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930221"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mai is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290344"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mfe is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930223"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mfe is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290398"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mg is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930225"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mg is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290394"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mhr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930227"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mhr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290324"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930229"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290210"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-miq is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930231"
+                  },
+                  {
+                    "Comment": "glibc-langpack-miq is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290414"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mjw is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930233"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mjw is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290148"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mk is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930235"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mk is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290022"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ml is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930237"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ml is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290304"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930239"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290288"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mni is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930241"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mni is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290296"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mnw is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930243"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mnw is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290136"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930245"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290126"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ms is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930247"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ms is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290028"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-mt is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930249"
+                  },
+                  {
+                    "Comment": "glibc-langpack-mt is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290038"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-my is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930251"
+                  },
+                  {
+                    "Comment": "glibc-langpack-my is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290036"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nan is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930253"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nan is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290056"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nb is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930255"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nb is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290152"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nds is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930257"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nds is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290180"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ne is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930259"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ne is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290282"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nhn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930261"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nhn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290080"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-niu is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930263"
+                  },
+                  {
+                    "Comment": "glibc-langpack-niu is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290200"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930265"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290170"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930267"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290050"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930269"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290174"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-nso is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930271"
+                  },
+                  {
+                    "Comment": "glibc-langpack-nso is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290206"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-oc is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930273"
+                  },
+                  {
+                    "Comment": "glibc-langpack-oc is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290124"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-om is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930275"
+                  },
+                  {
+                    "Comment": "glibc-langpack-om is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290384"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-or is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930277"
+                  },
+                  {
+                    "Comment": "glibc-langpack-or is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290298"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-os is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930279"
+                  },
+                  {
+                    "Comment": "glibc-langpack-os is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290274"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-pa is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930281"
+                  },
+                  {
+                    "Comment": "glibc-langpack-pa is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290130"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-pap is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930283"
+                  },
+                  {
+                    "Comment": "glibc-langpack-pap is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290248"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-pl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930285"
+                  },
+                  {
+                    "Comment": "glibc-langpack-pl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290158"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ps is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930287"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ps is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290010"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-pt is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930289"
+                  },
+                  {
+                    "Comment": "glibc-langpack-pt is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290134"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-quz is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930291"
+                  },
+                  {
+                    "Comment": "glibc-langpack-quz is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290272"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-raj is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930293"
+                  },
+                  {
+                    "Comment": "glibc-langpack-raj is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290088"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ro is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930295"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ro is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290116"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ru is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930297"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ru is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290108"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-rw is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930299"
+                  },
+                  {
+                    "Comment": "glibc-langpack-rw is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290238"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sa is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930301"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sa is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290166"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sah is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930303"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sah is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290068"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sat is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930305"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sat is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290086"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sc is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930307"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sc is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290048"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sd is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930309"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sd is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290360"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-se is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930311"
+                  },
+                  {
+                    "Comment": "glibc-langpack-se is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290300"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sgs is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930313"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sgs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290332"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-shn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930315"
+                  },
+                  {
+                    "Comment": "glibc-langpack-shn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290072"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-shs is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930317"
+                  },
+                  {
+                    "Comment": "glibc-langpack-shs is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290120"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-si is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930319"
+                  },
+                  {
+                    "Comment": "glibc-langpack-si is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290392"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sid is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930321"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sid is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290014"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sk is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930323"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sk is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290094"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930325"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290310"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sm is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930327"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sm is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290342"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-so is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930329"
+                  },
+                  {
+                    "Comment": "glibc-langpack-so is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290336"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sq is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930331"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sq is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290076"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930333"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290102"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ss is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930335"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ss is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290052"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-st is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930337"
+                  },
+                  {
+                    "Comment": "glibc-langpack-st is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290150"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sv is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930339"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sv is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290098"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-sw is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930341"
+                  },
+                  {
+                    "Comment": "glibc-langpack-sw is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290318"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-szl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930343"
+                  },
+                  {
+                    "Comment": "glibc-langpack-szl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290194"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ta is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930345"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ta is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290154"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tcy is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930347"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tcy is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290212"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-te is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930349"
+                  },
+                  {
+                    "Comment": "glibc-langpack-te is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290082"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tg is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930351"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tg is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290224"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-th is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930353"
+                  },
+                  {
+                    "Comment": "glibc-langpack-th is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290354"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-the is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930355"
+                  },
+                  {
+                    "Comment": "glibc-langpack-the is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290346"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ti is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930357"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ti is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290042"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tig is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930359"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tig is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290176"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tk is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930361"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tk is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290362"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930363"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290012"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tn is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930365"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tn is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290110"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-to is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930367"
+                  },
+                  {
+                    "Comment": "glibc-langpack-to is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290388"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tpi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930369"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tpi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290290"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tr is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930371"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tr is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290386"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ts is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930373"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ts is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290114"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-tt is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930375"
+                  },
+                  {
+                    "Comment": "glibc-langpack-tt is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290066"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ug is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930377"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ug is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290146"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-uk is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930379"
+                  },
+                  {
+                    "Comment": "glibc-langpack-uk is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290418"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-unm is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930381"
+                  },
+                  {
+                    "Comment": "glibc-langpack-unm is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290026"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ur is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930383"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ur is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290032"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-uz is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930385"
+                  },
+                  {
+                    "Comment": "glibc-langpack-uz is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290118"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-ve is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930387"
+                  },
+                  {
+                    "Comment": "glibc-langpack-ve is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290338"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-vi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930389"
+                  },
+                  {
+                    "Comment": "glibc-langpack-vi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290122"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-wa is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930391"
+                  },
+                  {
+                    "Comment": "glibc-langpack-wa is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290054"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-wae is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930393"
+                  },
+                  {
+                    "Comment": "glibc-langpack-wae is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290140"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-wal is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930395"
+                  },
+                  {
+                    "Comment": "glibc-langpack-wal is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290198"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-wo is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930397"
+                  },
+                  {
+                    "Comment": "glibc-langpack-wo is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290390"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-xh is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930399"
+                  },
+                  {
+                    "Comment": "glibc-langpack-xh is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290280"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-yi is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930401"
+                  },
+                  {
+                    "Comment": "glibc-langpack-yi is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290162"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-yo is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930403"
+                  },
+                  {
+                    "Comment": "glibc-langpack-yo is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290202"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-yue is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930405"
+                  },
+                  {
+                    "Comment": "glibc-langpack-yue is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290164"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-yuw is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930407"
+                  },
+                  {
+                    "Comment": "glibc-langpack-yuw is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290084"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-zh is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930409"
+                  },
+                  {
+                    "Comment": "glibc-langpack-zh is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290020"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-langpack-zu is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930411"
+                  },
+                  {
+                    "Comment": "glibc-langpack-zu is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290326"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-locale-source is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930413"
+                  },
+                  {
+                    "Comment": "glibc-locale-source is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290420"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-minimal-langpack is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930415"
+                  },
+                  {
+                    "Comment": "glibc-minimal-langpack is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290412"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-nss-devel is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930417"
+                  },
+                  {
+                    "Comment": "glibc-nss-devel is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290424"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-static is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930419"
+                  },
+                  {
+                    "Comment": "glibc-static is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290228"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "glibc-utils is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930421"
+                  },
+                  {
+                    "Comment": "glibc-utils is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290230"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "libnsl is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930423"
+                  },
+                  {
+                    "Comment": "libnsl is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290366"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "nscd is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930425"
+                  },
+                  {
+                    "Comment": "nscd is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290178"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "nss_db is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930427"
+                  },
+                  {
+                    "Comment": "nss_db is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290112"
+                  }
+                ]
+              },
+              {
+                "Operator": "AND",
+                "Criterions": [
+                  {
+                    "Comment": "nss_hesiod is earlier than 0:2.34-290.el9_9.3",
+                    "TestRef": "oval:com.redhat.rhsa:tst:2026115930429"
+                  },
+                  {
+                    "Comment": "nss_hesiod is signed with Red Hat redhatrelease2 key",
+                    "TestRef": "oval:com.redhat.cve:tst:2026100290132"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
